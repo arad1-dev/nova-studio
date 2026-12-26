@@ -51,6 +51,17 @@ header {
 .links { display: flex; align-items: center; gap: 1.5rem; }
 .links a:not(.btn) { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; }
 .links a:not(.btn):hover { color: var(--teal); }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
 
 /* Diagonal Split Hero: Nova Studio (Top-Left) + 3D Spline (Bottom-Right) */
 .hero {
@@ -198,6 +209,22 @@ footer a:hover { color: var(--teal); }
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .grid-3, .split, .stats { grid-template-columns: 1fr; }
-  .links a:not(.btn) { display: none; }
   .spline-box { height: 300px; }
+
+  .menu-toggle { display: block; }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #0b0e14;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .links.open { display: flex; }
 }

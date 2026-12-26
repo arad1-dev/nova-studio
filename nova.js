@@ -97,3 +97,20 @@ const splineObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.05 });
 
 document.querySelectorAll('spline-viewer').forEach(viewer => splineObserver.observe(viewer));
+// 7. Mobile hamburger menu toggle
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.textContent = '☰';
+    });
+  });
+}

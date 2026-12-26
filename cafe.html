@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember &amp; Bean — Artisan Café &amp; Roastery (Nova Studio Demo)</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --dark: #1c1917;
+      --amber: #b45309;
+      --amber-dark: #92400e;
+      --card: #ffffff;
+      --muted: #57534e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Portfolio Demo Top Bar */
+    .demo-bar {
+      background: #0b0e14;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .demo-bar a { color: #34a8b8; text-decoration: none; font-weight: 700; }
+    .demo-bar a:hover { text-decoration: underline; }
+
+    /* Header & Hero */
+    header { padding: 1.25rem 0; border-bottom: 1px solid #e7e5e4; background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; color: var(--dark); text-decoration: none; }
+    .brand span { color: var(--amber); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--amber); }
+
+    .btn {
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--amber-dark); }
+
+    .hero {
+      padding: 5rem 0;
+      background: linear-gradient(rgba(28, 25, 23, 0.74), rgba(28, 25, 23, 0.82)),
+                  url('https://unsplash.com') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+    }
+    .hero small { text-transform: uppercase; letter-spacing: 2px; color: #fcd34d; font-weight: 700; }
+    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); max-width: 680px; margin: 0.75rem auto 1rem; line-height: 1.15; }
+    .hero p { max-width: 540px; margin: 0 auto 2rem; color: #e7e5e4; font-size: 1rem; }
+
+    /* Interactive Menu */
+    section { padding: 4.5rem 0; }
+    .section-head { text-align: center; margin-bottom: 2rem; }
+    .section-head h2 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    .filters { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid #d6d3d1;
+      padding: 0.5rem 1.1rem;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .menu-card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid #e7e5e4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+    .menu-top h3 { font-size: 1.05rem; }
+    .price { font-weight: 700; color: var(--amber); }
+    .menu-card p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Reservation Box */
+    .reserve-box {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .reserve-form { display: grid; gap: 0.85rem; }
+    .reserve-form input, .reserve-form select {
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #44403c;
+      background: #292524;
+      color: #fff;
+      font-family: inherit;
+    }
+    footer { text-align: center; padding: 2rem 0; color: var(--muted); font-size: 0.85rem; border-top: 1px solid #e7e5e4; }
+
+    @media (max-width: 768px) {
+      .reserve-box { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">
+    <span>Built by <strong>Nova Studio</strong> — Sample Restaurant &amp; Café Project</span>
+    <a href="index.html#portfolio">&larr; Back to Nova Studio</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Ember <span>&amp;</span> Bean</a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Visit Us</a>
+        <a href="#reserve" class="btn">Book a Table</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <small>Small-Batch Roastery &amp; Kitchen</small>
+      <h1>Slow-Roasted Coffee &amp; Fresh Morning Pastries</h1>
+      <p>Single-origin pour-overs, house-baked sourdough, and warm hospitality crafted daily.</p>
+      <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2>Seasonal Menu</h2>
+        <p>Filter by category to explore our daily offerings.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">All Items</button>
+        <button class="filter-btn" data-cat="coffee">Espresso &amp; Brew</button>
+        <button class="filter-btn" data-cat="bakery">Bakery</button>
+        <button class="filter-btn" data-cat="brunch">All-Day Brunch</button>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card" data-cat="coffee">
+          <div class="menu-top"><h3>Honey Oat Cortado</h3><span class="price">$4.75</span></div>
+          <p>Double ristretto pulled over steamed oat milk with wildflower honey.</p>
+        </div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="menu-top"><h3>Ethiopian Pour-Over</h3><span class="price">$5.50</span></div>
+          <p>Washed Yirgacheffe brewed to order with bright bergamot and peach notes.</p>
+        </div>
+        <div class="menu-card" data-cat="bakery">
+          <div class="menu-top"><h3>Brown Butter Cardamom Knot</h3><span class="price">$4.50</span></div>
+          <p>Flaky laminated brioche twisted with freshly ground green cardamom.</p>
+        </div>
+        <div class="menu-card" data-cat="bakery">
+          <div class="menu-top"><h3>Almond Frangipane Croissant</h3><span class="price">$5.25</span></div>
+          <p>Twice-baked sourdough croissant filled with roasted almond cream.</p>
+        </div>
+        <div class="menu-card" data-cat="brunch">
+          <div class="menu-top"><h3>Whipped Ricotta &amp; Fig Toast</h3><span class="price">$12.50</span></div>
+          <p>Country levain, lemon-thyme ricotta, black mission figs, and pistachio.</p>
+        </div>
+        <div class="menu-card" data-cat="brunch">
+          <div class="menu-top"><h3>Smoked Salmon Tartine</h3><span class="price">$14.00</span></div>
+          <p>Dill crème fraîche, pickled shallots, capers, and soft-boiled egg on rye.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="container">
+      <div class="reserve-box">
+        <div>
+          <h2 style="margin-bottom: 0.6rem;">Reserve a Table</h2>
+          <p style="color: #d6d3d1; font-size: 0.92rem; margin-bottom: 1rem;">Open daily 7:00 AM – 6:00 PM. Walk-ins welcome or reserve ahead for weekend brunch.</p>
+          <p style="font-size: 0.88rem; color: #fcd34d;">742 Mercer Street, Soho • (212) 555-0194</p>
+        </div>
+        <form class="reserve-form" id="res-form">
+          <input type="text" placeholder="Your Name" required>
+          <input type="date" required>
+          <select required>
+            <option value="">Party Size</option>
+            <option>2 Guests</option>
+            <option>4 Guests</option>
+            <option>6 Guests</option>
+          </select>
+          <button type="submit" class="btn">Confirm Reservation</button>
+          <p id="res-msg" style="color: #fcd34d; font-size: 0.85rem;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Demo Site Designed &amp; Developed by <strong>Nova Studio</strong> • <a href="index.html" style="color: var(--amber);">Return to Main Site</a></div>
+  </footer>
+
+  <script>
+    // Interactive Menu Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.menu-card').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Reservation Confirmation
+    document.getElementById('res-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('res-msg').textContent = 'Table reserved! We look forward to hosting you.';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

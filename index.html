@@ -13,7 +13,7 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+  <!-- HEADER -->
   <header>
     <div class="container nav">
       <a href="#home" class="logo">
@@ -29,7 +29,6 @@
       </nav>
     </div>
   </header>
-
 
   <!-- HERO SECTION (DIAGONAL TRIANGLE SPLIT) -->
   <section id="home" class="hero">
@@ -70,13 +69,19 @@
     <div class="container">
       <div class="title">
         <h2>Portfolio</h2>
-        <p>Click any technology below to start a project inquiry.</p>
+        <p>Explore live client demos or click any technology to start a project inquiry.</p>
       </div>
       <div class="grid-3">
-        <div class="card portfolio-card" data-tech="WordPress">
-          <img src="images.png" alt="WordPress">
-          <h3>WordPress</h3><p>Core CMS &amp; Development</p>
-        </div>
+        <a href="cafe.html" target="_blank" class="card portfolio-card" style="text-decoration: none; color: inherit;">
+          <div class="badge" style="background:#b45309;">☕</div>
+          <h3>Ember &amp; Bean Café</h3>
+          <p>Live Demo • Restaurant &amp; Menu UI</p>
+        </a>
+        <a href="shop.html" target="_blank" class="card portfolio-card" style="text-decoration: none; color: inherit;">
+          <div class="badge" style="background:#0284c7;">🛒</div>
+          <h3>KINETIC Store</h3>
+          <p>Live Demo • eCommerce &amp; Cart UI</p>
+        </a>
         <div class="card portfolio-card" data-tech="Elementor">
           <img src="Elementor.jpg" alt="Elementor">
           <h3>Elementor</h3><p>Visual Page Architecture</p>
@@ -92,10 +97,6 @@
         <div class="card portfolio-card" data-tech="JavaScript">
           <div class="badge" style="background:#f7df1e;color:#0f172a;">JS</div>
           <h3>JavaScript</h3><p>Interactive Web Logic</p>
-        </div>
-        <div class="card portfolio-card" data-tech="Custom UI/UX">
-          <img src="nova-logo.jpg" alt="Nova Designs">
-          <h3>Nova Designs</h3><p>Custom UI/UX &amp; Branding</p>
         </div>
       </div>
     </div>
@@ -216,7 +217,7 @@
     </div>
   </footer>
 
-   <!-- LAZY-LOAD 3D SPLINE ENGINE AFTER PAGE RENDERS -->
+  <!-- LAZY-LOAD 3D SPLINE ENGINE AFTER PAGE RENDERS -->
   <script>
     let splineLoaded = false;
     function loadSpline() {
